@@ -51,4 +51,25 @@ class TaskRepositoryTest {
         assertEquals("Estudar Copilot", result.getFirst().getTitle());
         assertEquals(TaskStatus.PENDING, result.getFirst().getStatus());
     }
+
+    @Test
+    void shouldSearchByStatusWithoutTitle() {
+        // Arrange
+        TaskStatus status = TaskStatus.PENDING;
+        // Act
+        var result = repository.search(null, status);
+        // Assert
+        assertEquals(2, result.size());
+        assertTrue(result.stream().allMatch(task -> task.getStatus() == status));
+    }
+
+    @Test
+    void shouldReturnAllTasksWithoutFilters() {
+        // Arrange
+        int expectedTaskCount = 3;
+        // Act
+        var result = repository.search(null, null);
+        // Assert
+        assertEquals(expectedTaskCount, result.size());
+    }
 }
