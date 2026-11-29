@@ -6,6 +6,11 @@ import java.util.Optional; import org.junit.jupiter.api.*; import org.mockito.*;
 class TaskServiceTest {
  @Mock TaskRepository repository; @InjectMocks TaskService service;
  @BeforeEach void setup(){MockitoAnnotations.openMocks(this);}
+ @Test void shouldSearchWithNormalizedTitleAndStatus(){
+  when(repository.search("Copilot",TaskStatus.PENDING)).thenReturn(List.of());
+  service.search("  Copilot  ",TaskStatus.PENDING);
+  verify(repository).search("Copilot",TaskStatus.PENDING);
+ }
  @Test void shouldSearchByTitleOnly(){
   // Arrange
   when(repository.search("Copilot",null)).thenReturn(List.of());
